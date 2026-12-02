@@ -1,0 +1,63 @@
+---
+/**
+ * Page shell shared by every app: header, demo-mode banner, optional live search
+ * (filters elements carrying `data-search="<lowercase text>"`), footer.
+ */
+interface Props {
+  title: string;
+  brand: { name: string; accent: string };
+  nav: { href: string; label: string }[];
+  footer: string;
+  isMock?: boolean;
+  search?: string;
+}
+const { title, brand, nav, footer, isMock = false, search } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    {isMock && (
+      <div class="bg-gold/15 text-gold text-center text-xs py-1.5 border-b border-gold/20">
+        Demo mode: MAYARIN_SECRET_KEY belum diset, pembayaran disimulasikan.
+      </div>
+    )}
+    <header class="border-b border-line bg-bg/80 backdrop-blur sticky top-0 z-20">
+      <div class="mx-auto max-w-6xl px-4 h-16 flex items-center gap-4">
+        <a href="/" class="font-extrabold text-xl tracking-tight shrink-0">
+          {brand.name}<span class="text-brand">{brand.accent}</span>
+        </a>
+        {search ? (
+          <input id="search" type="search" placeholder={search} autocomplete="off"
+            class="flex-1 min-w-0 h-10 rounded-full bg-surface border border-line px-4 text-sm outline-none focus:border-brand" />
+        ) : <div class="flex-1" />}
+        <nav class="hidden sm:flex gap-5 text-sm shrink-0">
+          {nav.map((n) => (
+            <a href={n.href} class:list={["hover:text-brand", path === n.href && "text-brand font-semibold"]}>{n.label}</a>
+          ))}
+        </nav>
+        <slot name="header-end" />
+      </div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-6"><slot /></main>
+    <footer class="border-t border-line mt-16 py-8 text-center text-xs text-white/40">{footer}</footer>
+    <script>
+      const input = document.getElementById("search") as HTMLInputElement | null;
+      input?.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        document.querySelectorAll<HTMLElement>("[data-search]").forEach((el) => {
+          el.hidden = !!q && !el.dataset.search!.includes(q);
+        });
+      });
+    </script>
+  </body>
+</html>

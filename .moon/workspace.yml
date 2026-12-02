@@ -1,0 +1,10 @@
+$schema: "./cache/schemas/workspace.json"
+
+# Every app and shared package is a moon project.
+projects:
+  - "apps/*"
+  - "packages/*"
+
+vcs:
+  defaultBranch: "main"
+  provider: "github"

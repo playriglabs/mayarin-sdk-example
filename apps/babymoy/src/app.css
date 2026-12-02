@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* BABYMOY: quiet monochrome, warm photo backdrops, pill buttons. */
+@theme {
+  --font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #18181b;
+  --color-muted: #71717a;
+  --color-line: #e4e4e7;
+  --color-soft: #f4f4f5;
+  --color-photo: #efedea;
+  --color-sale: #b91c1c;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.btn {
+  @apply inline-flex h-14 items-center justify-center rounded-full bg-ink px-8 text-[17px] font-medium text-white transition hover:bg-ink/85 disabled:cursor-not-allowed disabled:bg-ink/30;
+}
+
+.btn-sm {
+  @apply h-12 px-6 text-base;
+}
+
+.field {
+  @apply h-12 w-full rounded-xl border border-line bg-white px-4 text-[15px] outline-none transition placeholder:text-muted/70 focus:border-ink;
+}
+
+.panel {
+  @apply rounded-3xl bg-soft;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@repo/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fp": "./src/fp.ts",
+    "./store": "./src/store/index.ts"
+  },
+  "dependencies": {
+    "@mobily/ts-belt": "catalog:",
+    "@netlify/blobs": "catalog:",
+    "ts-pattern": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

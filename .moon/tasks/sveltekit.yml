@@ -1,0 +1,44 @@
+$schema: "../cache/schemas/tasks.json"
+
+# Inherited by every SvelteKit app in apps/* (tagged "sveltekit").
+inheritedBy:
+  tags: ["sveltekit"]
+
+fileGroups:
+  sources:
+    - "src/**/*"
+    - "static/**/*"
+    - "vite.config.ts"
+    - "tsconfig.json"
+
+tasks:
+  dev:
+    toolchains: ["javascript", "node"]
+    command: "vite dev"
+    preset: "server"
+
+  build:
+    toolchains: ["javascript", "node"]
+    command: "vite build"
+    inputs:
+      - "@group(sources)"
+      - "/packages/core/src/**/*"
+      - "/packages/mayarin/src/**/*"
+      - ".env*"
+    outputs:
+      - "build"
+      - ".svelte-kit/output"
+
+  preview:
+    toolchains: ["javascript", "node"]
+    command: "vite preview"
+    deps: ["~:build"]
+    preset: "server"
+
+  typecheck:
+    toolchains: ["javascript", "node"]
+    script: "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+    inputs:
+      - "@group(sources)"
+      - "/packages/core/src/**/*"
+      - "/packages/mayarin/src/**/*"

@@ -1,0 +1,29 @@
+{
+  "name": "@repo/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./Shell.astro": "./src/Shell.astro",
+    "./theme.css": "./src/theme.css"
+  },
+  "dependencies": {
+    "@mayarin/sdk": "catalog:",
+    "@repo/core": "workspace:*",
+    "qrcode": "catalog:",
+    "@repo/mayarin": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/qrcode": "catalog:",
+    "@types/react": "catalog:",
+    "astro": "catalog:",
+    "react": "catalog:",
+    "typescript": "catalog:",
+    "@astrojs/check": "catalog:"
+  }
+}

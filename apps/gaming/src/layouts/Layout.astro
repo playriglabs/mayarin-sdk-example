@@ -1,0 +1,17 @@
+---
+import "@/styles/global.css";
+import Shell from "@repo/ui/Shell.astro";
+import { kit } from "@/commerce";
+interface Props { title?: string; search?: boolean }
+const { title, search = false } = Astro.props;
+---
+<Shell
+  title={title ? `${title} – GamingFun` : "GamingFun – Top Up Game Pakai Crypto"}
+  brand={{ name: "Gaming", accent: "Fun" }}
+  nav={[{ href: "/", label: "Beranda" }, { href: "/cek-transaksi", label: "Cek Transaksi" }]}
+  footer="GamingFun demo · pembayaran crypto via Mayarin"
+  isMock={kit.isMock}
+  search={search ? "Cari game..." : undefined}
+>
+  <slot />
+</Shell>

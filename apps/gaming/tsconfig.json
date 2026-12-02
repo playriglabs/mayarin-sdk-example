@@ -1,0 +1,8 @@
+{
+  "extends": "@repo/astro-preset/tsconfig.json",
+  "include": [".astro/types.d.ts", "src", "../../packages/astro-preset/src/commerce.d.ts"],
+  "exclude": ["dist", "node_modules"],
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}

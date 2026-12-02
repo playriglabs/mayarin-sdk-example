@@ -1,0 +1,12 @@
+---
+import Layout from "@commerce/Layout.astro";
+import { kit } from "@commerce/kit";
+import { HeadlessPay } from "@repo/ui";
+export const prerender = false;
+const order = await kit.store.get(Astro.params.id ?? "");
+if (!order) return Astro.redirect("/cek-transaksi?notfound=1");
+if (order.checkoutUrl) return Astro.redirect(`/order/${order.id}`); // hosted checkout order
+---
+<Layout title={`Bayar ${order.id}`}>
+  <HeadlessPay client:load orderId={order.id} />
+</Layout>

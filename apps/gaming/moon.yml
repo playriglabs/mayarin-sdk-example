@@ -1,0 +1,17 @@
+$schema: "../../.moon/cache/schemas/project.json"
+
+layer: "application"
+language: "typescript"
+tags: ["astro", "netlify"]
+
+project:
+  title: "GamingFun"
+  description: "Game top up storefront, deployed to Netlify."
+
+tasks:
+  # Regenerate src/data/games.json from the price tables in scripts/gen-data.mjs.
+  gen-data:
+    command: "node scripts/gen-data.mjs"
+    toolchains: ["javascript", "node"]
+    inputs: ["scripts/gen-data.mjs"]
+    outputs: ["src/data/games.json"]

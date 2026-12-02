@@ -1,0 +1,13 @@
+---
+import Layout from "@commerce/Layout.astro";
+import { kit } from "@commerce/kit";
+import { toPublicOrder } from "@repo/core";
+import { OrderStatus } from "@repo/ui";
+export const prerender = false;
+const order = await kit.getOrder(Astro.params.id ?? "");
+if (!order) return Astro.redirect("/cek-transaksi?notfound=1");
+---
+<Layout title={`Order ${order.id}`}>
+  <OrderStatus client:load initial={toPublicOrder(order)} />
+  <div class="text-center mt-6"><a href="/" class="text-brand text-sm">← Kembali ke beranda</a></div>
+</Layout>

@@ -1,33 +1,77 @@
-# GamingFun – Mayarin SDK example
+# mayarin-commerce
 
-Demo storefront for game top ups (Mobile Legends, Genshin Impact, Free Fire, Roblox, Ragnarok M, Call of Duty Mobile) paid with crypto via [Mayarin](https://docs.mayarin.xyz/).
+Example storefronts paid with crypto via [Mayarin](https://docs.mayarin.xyz/), as a moon + pnpm monorepo.
 
-Stack: Astro 5 (SSR), React, TypeScript, Tailwind v4, `@mayarin/sdk`. No database: catalog is `src/data/games.json`, orders are written to `data/orders.json`.
+| Project | What |
+|---|---|
+| `apps/gaming` | **GamingFun**: game top ups (Mobile Legends, Genshin Impact, Free Fire, Roblox, Ragnarok M, CODM). Astro. Deployed to Netlify. |
+| `apps/babymoy` | **BABYMOY**: baby and kids clothing marketplace (3 stores, bag, multi-store delivery), priced in SGD. SvelteKit 3 + Svelte 5, Lucide icons, Google Sans. |
+| `packages/core` | Order domain, validators, `rupiah`, order store (JSON file / Netlify Blobs), `@repo/core/fp` (ts-belt + ts-pattern). |
+| `packages/mayarin` | Mayarin SDK gateway and `createCommerceKit`: checkout, headless pay, order status, webhook handlers (plain `Request -> Response`, used by Astro and SvelteKit). `@repo/mayarin/client`: browser `startCheckout` / `request`. |
+| `packages/ui` | Shared React components and `Shell.astro` layout for Astro apps, theme tokens. |
+| `packages/astro-preset` | `defineCommerceApp()` (Node or Netlify adapter, typed env) and the integration that injects the shared checkout routes. |
 
-## Run
+Stack: Astro 7 + React 19 (gaming), SvelteKit 3 + Svelte 5 (babymoy), Tailwind v4, TypeScript, `@mayarin/sdk` 0.1.0-next.6, ts-belt, ts-pattern. Node 24, pnpm 10, moon 2.
+
+## Setup
 
 ```bash
-npm install
-cp .env.example .env   # fill MAYARIN_SECRET_KEY, MAYARIN_MERCHANT_ID, ...
-npm run dev            # http://localhost:4321
+corepack enable                 # pnpm from "packageManager"
+pnpm install
+cp apps/gaming/.env.example apps/gaming/.env   # fill GAMING_MAYARIN_SECRET_KEY, GAMING_MAYARIN_MERCHANT_ID, ...
+pnpm moon run gaming:dev        # http://localhost:4321
 ```
 
-Without `MAYARIN_SECRET_KEY` the app runs in demo mode with a simulated payment page.
+Without `GAMING_MAYARIN_SECRET_KEY` the app runs in demo mode with a simulated payment page.
+
+## Tasks (moon)
+
+| Command | |
+|---|---|
+| `pnpm moon run gaming:dev` | GamingFun dev server, http://localhost:4321 |
+| `pnpm moon run babymoy:dev` | BABYMOY dev server, http://localhost:4322 |
+| `pnpm moon run gaming:build` | production build (Node standalone locally, Netlify Function on Netlify) |
+| `pnpm moon run gaming:preview` | build + serve |
+| `pnpm moon run :typecheck` | `astro check` / `tsc` for every project |
+| `pnpm moon run gaming:gen-data` | regenerate `src/data/games.json` |
+
+Dependency versions are pinned once in the `catalog:` of `pnpm-workspace.yaml`.
+
+## Environment
+
+Every app has its own `.env` in its folder, with its own prefix (`GAMING_`, `BABYMOY_`), so apps never share keys or merchants. Variables are read at runtime, never inlined into the bundle: Astro through `astro:env/server` (declared by `defineCommerceApp({ envPrefix })`), SvelteKit through `$app/env/private` (declared in `apps/babymoy/src/env.ts`). BABYMOY uses the same names with the `BABYMOY_` prefix; see `apps/babymoy/.env.example`.
+
+| Variable | |
+|---|---|
+| `GAMING_MAYARIN_SECRET_KEY` | secret key; empty = demo mode |
+| `GAMING_MAYARIN_API_URL` | `https://api.mayarin.xyz` or the testnet API |
+| `GAMING_MAYARIN_WEBHOOK_SECRET` | webhook signing secret |
+| `GAMING_MAYARIN_MERCHANT_ID` / `_NAME` / `_CITY` / `_COUNTRY` | merchant on the intent |
+| `GAMING_SITE_URL` | public origin (product images on hosted checkout); on Netlify falls back to `URL` |
+| `GAMING_ORDER_STORE` | `auto` (default: Netlify Blobs on Netlify, `.data/*.json` locally), `file`, `blobs` |
+
+## Deploy to Netlify
+
+`netlify.toml` builds `apps/gaming` (`base = "apps/gaming"`, command `pnpm --dir ../.. moon run gaming:build`). Netlify sets `NETLIFY=true`, so the preset switches to `@astrojs/netlify`; orders go to Netlify Blobs, no database needed.
+
+1. New site from this repo; Netlify picks up `netlify.toml`.
+2. Add the `GAMING_*` variables in Site settings → Environment variables.
+3. Point the Mayarin webhook at `https://<site>/api/webhooks/mayarin`.
 
 ## How payment works
 
-1. `POST /api/checkout` validates input, prices the order from the server catalog, creates an order and a Mayarin hosted checkout (`commerce.carts.checkout`).
-2. The browser opens the checkout in a modal (`openCheckout` from `@mayarin/sdk/embed`).
-3. Status is confirmed server-side: `POST /api/webhooks/mayarin` (signature verified, intent re-read) and, as a fallback, `GET /api/orders/[id]` re-reads the intent from Mayarin.
+1. `POST /api/checkout` (`{ mode: "headless" | "hosted", ...fields }`) validates the body, prices it from the server catalog and stores the order. Hosted mode also creates a Mayarin cart checkout (`commerce.carts.checkout`) and returns its URL for the modal (`openCheckout` from `@mayarin/sdk/embed`) or a new tab.
+2. Headless: `/pay/:id` lists rails from `commerce.rails()` (with chain/asset icons). Picking one creates + confirms a deposit-match intent; the page shows QR, amount, address. `DELETE /api/pay/:id` cancels to switch rail; on testnet `PUT /api/pay/:id` simulates the deposit.
+3. Status is settled server-side: `POST /api/webhooks/mayarin` (signature verified, intent re-read), with `GET /api/orders/:id` re-reading the intent as a fallback.
 
-## Notes
+## BABYMOY
 
-- Webhooks need `MAYARIN_WEBHOOK_SECRET` and a public URL (tunnel in local dev).
-- File-based order store needs a writable filesystem; not suitable for serverless hosts.
-- Edit `scripts/gen-data.mjs` and run `node scripts/gen-data.mjs` to regenerate the catalog.
+- Seed data: `apps/babymoy/src/lib/catalog.ts` (3 stores, 13 products, sizes with stock, size guides, SGD prices). Photos in `static/products`, from Unsplash (credits in `apps/babymoy/CREDITS.md`).
+- Bag lives in localStorage (`src/lib/cart.svelte.ts`); the server re-prices every order (`src/lib/server/draft.ts`) and adds S$4.50 delivery per store.
+- Without `BABYMOY_MAYARIN_SECRET_KEY` it runs in demo mode: Mayarin checkout goes to a simulated payment page, stablecoin transfer is disabled.
+- SvelteKit 3 notes: config lives in `sveltekit({...})` in `vite.config.ts`; `$lib` is gone; both apps import their own code as `@/...` (`src/...`), via `paths` in `tsconfig.json` plus a Vite alias in babymoy.
+- Deploy: same adapter switch as gaming (`NETLIFY=true` → `@sveltejs/adapter-netlify`).
 
-## Checkout
-- Default: headless. `POST /api/headless/checkout` creates the order, the payer picks chain + asset on `/headless/pay/:id` (rails from `commerce.rails()`), then the backend creates + confirms a deposit-match intent and the page shows QR, amount and address.
-- Payer can switch chain/asset before paying (`DELETE /api/headless/:id` cancels the intent). On a testnet API a "Simulasi bayar" button calls `payment.simulateDeposit`.
-- Hosted checkout (modal / new tab) is still in the code (`src/lib/mayarin/hosted.ts`, `/api/checkout`) but commented out in `TopupForm`.
-- Mayarin code lives in `src/lib/mayarin/` (client, hosted, headless, rails, status).
+## Adding an app
+
+Create `apps/<name>` with `astro.config.ts` (`defineCommerceApp({ port, envPrefix: "<NAME>" })`), `src/commerce.ts` exporting `kit = createCommerceKit({ ..., buildDraft })`, `src/layouts/Layout.astro`, its own `.env` and a `moon.yml` tagged `astro`. Checkout, payment, order and webhook routes come from the preset.

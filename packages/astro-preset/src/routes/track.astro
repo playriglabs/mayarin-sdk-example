@@ -1,0 +1,9 @@
+---
+import Layout from "@commerce/Layout.astro";
+import { kit } from "@commerce/kit";
+import { TrackOrder } from "@repo/ui";
+export const prerender = false;
+---
+<Layout title="Cek Transaksi">
+  <TrackOrder client:load notFound={Astro.url.searchParams.has("notfound")} example={`${kit.orderPrefix}1A2B3C4D5E`} />
+</Layout>

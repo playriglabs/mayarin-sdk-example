@@ -1,0 +1,15 @@
+$schema: "../cache/schemas/tasks.json"
+
+# Inherited by every TypeScript library in packages/*.
+inheritedBy:
+  toolchains: ["typescript"]
+  layers: ["library"]
+
+tasks:
+  typecheck:
+    toolchains: ["javascript", "node"]
+    command: "tsc --noEmit -p tsconfig.json"
+    inputs:
+      - "src/**/*"
+      - "tsconfig.json"
+      - "/tsconfig.base.json"

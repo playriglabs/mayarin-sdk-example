@@ -1,0 +1,45 @@
+$schema: "../cache/schemas/tasks.json"
+
+# Inherited by every Astro app in apps/* (tagged "astro").
+inheritedBy:
+  tags: ["astro"]
+
+fileGroups:
+  sources:
+    - "src/**/*"
+    - "public/**/*"
+    - "astro.config.ts"
+    - "tsconfig.json"
+
+tasks:
+  dev:
+    toolchains: ["javascript", "node"]
+    command: "astro dev"
+    preset: "server"
+
+  build:
+    toolchains: ["javascript", "node"]
+    command: "astro build"
+    inputs:
+      - "@group(sources)"
+      - "/packages/*/src/**/*"
+      - ".env*"
+    outputs:
+      - "dist"
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+
+  preview:
+    toolchains: ["javascript", "node"]
+    command: "astro preview"
+    deps: ["~:build"]
+    preset: "server"
+
+  typecheck:
+    toolchains: ["javascript", "node"]
+    command: "astro check"
+    inputs:
+      - "@group(sources)"
+      - "/packages/*/src/**/*"
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"

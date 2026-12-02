@@ -1,0 +1,33 @@
+{
+  "name": "@app/babymoy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@mayarin/sdk": "catalog:",
+    "@repo/core": "workspace:*",
+    "@repo/mayarin": "workspace:*",
+    "qrcode": "catalog:"
+  },
+  "devDependencies": {
+    "@lucide/svelte": "catalog:",
+    "@sveltejs/adapter-netlify": "catalog:",
+    "@sveltejs/adapter-node": "catalog:",
+    "@sveltejs/kit": "catalog:",
+    "@sveltejs/vite-plugin-svelte": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@types/qrcode": "catalog:",
+    "svelte": "catalog:",
+    "svelte-check": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

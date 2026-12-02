@@ -1,0 +1,23 @@
+/*
+ * Shared design tokens. Apps import this after `tailwindcss` and override the
+ * brand tokens in their own @theme block (accent, background tint).
+ */
+@theme {
+  --color-bg: #08140f;
+  --color-surface: #0f1f18;
+  --color-card: #15281f;
+  --color-line: #21382c;
+  --color-brand: #2ec27e;
+  --color-brand-dim: #1d8a5a;
+  --color-gold: #f5c542;
+  --color-ink: #e8f3ec;
+  --color-glow: #14402e;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: radial-gradient(1200px 500px at 50% -100px, var(--color-glow) 0%, transparent 70%), var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}

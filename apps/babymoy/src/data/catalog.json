@@ -1,0 +1,588 @@
+{
+  "stores": [
+    {
+      "slug": "little-cotton-co",
+      "name": "Little Cotton Co.",
+      "tagline": "Organic cotton basics for every day.",
+      "area": "Tampines",
+      "cover": "/products/grey-button-romper.jpg"
+    },
+    {
+      "slug": "knit-and-nest",
+      "name": "Knit & Nest",
+      "tagline": "Warm layers, made to be passed down.",
+      "area": "Tiong Bahru",
+      "cover": "/products/fleece-teddy-jacket.jpg"
+    },
+    {
+      "slug": "tiny-atelier",
+      "name": "Tiny Atelier",
+      "tagline": "Occasion wear for small people.",
+      "area": "Joo Chiat",
+      "cover": "/products/white-party-dress.jpg"
+    }
+  ],
+  "products": [
+    {
+      "slug": "grey-button-romper",
+      "name": "Grey Button Romper",
+      "tagline": "Soft. Snapped. Ready for naps.",
+      "description": "A long-sleeve romper in brushed organic cotton, with wooden-look buttons down the front and poppers at the leg for quick changes.",
+      "details": [
+        "100% GOTS organic cotton",
+        "Poppers along the inner leg",
+        "Machine wash 30°C"
+      ],
+      "store": "little-cotton-co",
+      "category": "rompers",
+      "price": 32.9,
+      "images": [
+        "/products/grey-button-romper.jpg",
+        "/products/everyday-baby-bundle.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1617331140180-e8262094733a?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "baby",
+      "sizes": [
+        {
+          "label": "0–3M",
+          "fit": "Fits 56–62 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–6M",
+          "fit": "Fits 62–68 cm",
+          "inStock": true
+        },
+        {
+          "label": "6–12M",
+          "fit": "Fits 68–80 cm",
+          "inStock": true
+        },
+        {
+          "label": "12–18M",
+          "fit": "Fits 80–86 cm",
+          "inStock": false
+        }
+      ]
+    },
+    {
+      "slug": "everyday-cotton-bodysuit",
+      "name": "Everyday Cotton Bodysuit",
+      "tagline": "The one you reach for first.",
+      "description": "Short-sleeve bodysuit with an envelope neck that slips over the head easily. Plain, soft and made to be layered.",
+      "details": [
+        "100% organic cotton jersey",
+        "Envelope neckline",
+        "Three poppers at the base"
+      ],
+      "store": "little-cotton-co",
+      "category": "bodysuits",
+      "price": 18.9,
+      "images": [
+        "/products/white-short-sleeve-bodysuit.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1622290319146-7b63df48a635?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "baby",
+      "sizes": [
+        {
+          "label": "0–3M",
+          "fit": "Fits 56–62 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–6M",
+          "fit": "Fits 62–68 cm",
+          "inStock": true
+        },
+        {
+          "label": "6–12M",
+          "fit": "Fits 68–80 cm",
+          "inStock": true
+        },
+        {
+          "label": "12–18M",
+          "fit": "Fits 80–86 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "newborn-gift-basket",
+      "name": "Newborn Gift Basket",
+      "tagline": "Everything for the first weeks, in one basket.",
+      "description": "Two muslin swaddles, two bodysuits, a knit hat and socks, packed in a woven basket that becomes nursery storage.",
+      "details": [
+        "6 pieces in a woven seagrass basket",
+        "Gift note included on request",
+        "Size 0–3M"
+      ],
+      "store": "little-cotton-co",
+      "category": "gifts",
+      "price": 79,
+      "images": [
+        "/products/newborn-gift-basket.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1768693602418-260d828b878d?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "baby",
+      "sizes": [
+        {
+          "label": "0–3M",
+          "fit": "Fits 56–62 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "pink-ribbed-bodysuit",
+      "name": "Pink Ribbed Bodysuit",
+      "tagline": "A little colour for every day.",
+      "description": "A long-sleeve bodysuit in stretchy ribbed cotton, with fold-over cuffs and poppers at the base. Bright enough to wear on its own.",
+      "details": [
+        "95% cotton, 5% elastane rib",
+        "Fold-over cuffs",
+        "Three poppers at the base"
+      ],
+      "store": "little-cotton-co",
+      "category": "bodysuits",
+      "price": 5,
+      "images": [
+        "/products/pink-ribbed-bodysuit.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1766918780914-e19d9de76d85?rect=2800,1100,1600,2000&w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "baby",
+      "sizes": [
+        {
+          "label": "0–3M",
+          "fit": "Fits 56–62 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–6M",
+          "fit": "Fits 62–68 cm",
+          "inStock": true
+        },
+        {
+          "label": "6–12M",
+          "fit": "Fits 68–80 cm",
+          "inStock": true
+        },
+        {
+          "label": "12–18M",
+          "fit": "Fits 80–86 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "red-plaid-shirt",
+      "name": "Red Plaid Shirt",
+      "tagline": "Weekend shirt, small edition.",
+      "description": "A brushed flannel shirt in red plaid with a classic collar and chest pocket. Soft enough to wear all day.",
+      "details": [
+        "100% cotton flannel",
+        "Snap buttons for little hands",
+        "Machine wash 30°C"
+      ],
+      "store": "little-cotton-co",
+      "category": "tops",
+      "price": 26.9,
+      "images": [
+        "/products/red-plaid-shirt.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1604303768345-038b79a8c47a?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": false
+        }
+      ]
+    },
+    {
+      "slug": "striped-tee-and-shorts-set",
+      "name": "Striped Tee & Shorts Set",
+      "tagline": "Playground ready.",
+      "description": "A boxy striped tee with matching elastic-waist shorts. Two pieces that also work on their own.",
+      "details": [
+        "Cotton jersey tee, cotton twill shorts",
+        "Elastic waist with drawcord",
+        "Machine wash 30°C"
+      ],
+      "store": "little-cotton-co",
+      "category": "sets",
+      "price": 29.9,
+      "images": [
+        "/products/striped-tee-shorts-set.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1604482858862-1db908a653e4?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "everyday-baby-bundle",
+      "name": "Everyday Baby Bundle, 5 pcs",
+      "tagline": "A week of outfits, sorted.",
+      "description": "Five pieces in soft pastels: two bodysuits, a romper, a cardigan and a pair of leggings, chosen to mix and match.",
+      "details": [
+        "5 pieces, mixed colours",
+        "Organic cotton and cotton knit",
+        "Machine wash 30°C"
+      ],
+      "store": "knit-and-nest",
+      "category": "gifts",
+      "price": 64,
+      "images": [
+        "/products/everyday-baby-bundle.jpg",
+        "/products/everyday-baby-bundle-2.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1766918780914-5df4a5a98c44?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "baby",
+      "sizes": [
+        {
+          "label": "0–3M",
+          "fit": "Fits 56–62 cm",
+          "inStock": false
+        },
+        {
+          "label": "3–6M",
+          "fit": "Fits 62–68 cm",
+          "inStock": true
+        },
+        {
+          "label": "6–12M",
+          "fit": "Fits 68–80 cm",
+          "inStock": true
+        },
+        {
+          "label": "12–18M",
+          "fit": "Fits 80–86 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "teddy-fleece-jacket",
+      "name": "Teddy Fleece Jacket",
+      "tagline": "Cosy as a hug.",
+      "description": "A teddy fleece jacket with a full zip and patch pockets. Warm for air-conditioned malls and holiday trips.",
+      "details": [
+        "Recycled polyester teddy fleece",
+        "Full-length zip with chin guard",
+        "Machine wash 30°C, low tumble"
+      ],
+      "store": "knit-and-nest",
+      "category": "outerwear",
+      "price": 49.9,
+      "images": [
+        "/products/fleece-teddy-jacket.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1768383235583-99e9d8c836b0?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": false
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "blue-puffer-jacket-and-beanie",
+      "name": "Blue Puffer Jacket & Beanie",
+      "tagline": "Packed for the cold trip.",
+      "description": "A lightweight puffer that packs into its own pocket, with a matching knit beanie. Made for winter holidays.",
+      "details": [
+        "Water-repellent shell",
+        "Recycled fill",
+        "Beanie in soft acrylic knit"
+      ],
+      "store": "knit-and-nest",
+      "category": "outerwear",
+      "price": 58,
+      "images": [
+        "/products/blue-puffer-jacket.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1695263747144-a52aa3739d62?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": false
+        }
+      ]
+    },
+    {
+      "slug": "blue-unicorn-party-dress",
+      "name": "Blue Unicorn Party Dress",
+      "tagline": "For the birthday girl.",
+      "description": "A tulle party dress with a printed unicorn bodice and a full skirt that twirls. Lined, so it never scratches.",
+      "details": [
+        "Tulle skirt with cotton lining",
+        "Concealed back zip",
+        "Hand wash cold"
+      ],
+      "store": "tiny-atelier",
+      "category": "dresses",
+      "price": 44.9,
+      "images": [
+        "/products/blue-unicorn-dress.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1759313560255-0458c8f4e615?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "white-flower-party-dress",
+      "name": "White Flower Party Dress",
+      "tagline": "Weddings, christenings, Sunday lunch.",
+      "description": "A white dress with a soft A-line skirt, sold with a matching flower headband.",
+      "details": [
+        "Cotton sateen with cotton lining",
+        "Headband included",
+        "Hand wash cold"
+      ],
+      "store": "tiny-atelier",
+      "category": "dresses",
+      "price": 54.9,
+      "images": [
+        "/products/white-party-dress.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1620774760711-caa4c94d683a?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": false
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "white-linen-puff-sleeve-dress",
+      "name": "White Linen Puff-Sleeve Dress",
+      "tagline": "Light enough for the tropics.",
+      "description": "A textured linen-blend dress with puff sleeves and bow details at the waist. Breathable for Singapore afternoons.",
+      "details": [
+        "55% linen, 45% cotton",
+        "Button back",
+        "Machine wash 30°C, gentle"
+      ],
+      "store": "tiny-atelier",
+      "category": "dresses",
+      "price": 49,
+      "images": [
+        "/products/white-linen-dress.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1684244160171-97f5dac39204?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "cream-bomber-set",
+      "name": "Cream Bomber Set",
+      "tagline": "Small, sharp, comfortable.",
+      "description": "A quilted cream bomber over a striped knit, with relaxed tan trousers. Three pieces, one easy outfit.",
+      "details": [
+        "3 pieces: bomber, knit top, trousers",
+        "Cotton blend",
+        "Machine wash 30°C"
+      ],
+      "store": "tiny-atelier",
+      "category": "sets",
+      "price": 62,
+      "images": [
+        "/products/cream-bomber-set.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1758782213532-bbb5fd89885e?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": false
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": true
+        }
+      ]
+    },
+    {
+      "slug": "vest-and-tie-occasion-set",
+      "name": "Vest & Tie Occasion Set",
+      "tagline": "Dressed up, still comfortable.",
+      "description": "A shirt, waistcoat and clip-on tie for weddings and family photos, with soft stretch in the trousers.",
+      "details": [
+        "Shirt, waistcoat, trousers and clip-on tie",
+        "Poly-viscose with stretch",
+        "Machine wash 30°C"
+      ],
+      "store": "tiny-atelier",
+      "category": "sets",
+      "price": 59,
+      "images": [
+        "/products/vest-and-tie-set.jpg"
+      ],
+      "checkoutImage": "https://images.unsplash.com/photo-1725147874938-7904e3362841?w=400&h=500&fit=crop&fm=jpg&q=80",
+      "chart": "kids",
+      "sizes": [
+        {
+          "label": "2Y",
+          "fit": "Fits 86–92 cm",
+          "inStock": true
+        },
+        {
+          "label": "3–4Y",
+          "fit": "Fits 98–110 cm",
+          "inStock": true
+        },
+        {
+          "label": "5–6Y",
+          "fit": "Fits 110–122 cm",
+          "inStock": true
+        },
+        {
+          "label": "7–8Y",
+          "fit": "Fits 122–134 cm",
+          "inStock": false
+        }
+      ]
+    }
+  ]
+}

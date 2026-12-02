@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@repo/ui/theme.css";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/astro-preset/src";
+
+/* GamingFun: neon green on deep green. */
+@theme {
+  --color-brand: #2ec27e;
+  --color-brand-dim: #1d8a5a;
+}

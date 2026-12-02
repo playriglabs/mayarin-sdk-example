@@ -1,0 +1,11 @@
+$schema: "../../.moon/cache/schemas/project.json"
+
+layer: "library"
+language: "typescript"
+
+tasks:
+  # Has .astro files, so astro check instead of the inherited tsc.
+  typecheck:
+    toolchains: ["javascript", "node"]
+    command: "astro check --root ."
+    inputs: ["src/**/*", "tsconfig.json"]

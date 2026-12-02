@@ -1,0 +1,38 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version per dependency across the repo: reference with "catalog:".
+catalog:
+  "@lucide/svelte": ^1.85.0
+  "@sveltejs/adapter-netlify": ^7.1.0
+  "@sveltejs/adapter-node": ^6.0.6
+  "@sveltejs/kit": ^3.4.1
+  "@sveltejs/vite-plugin-svelte": ^7.3.2
+  svelte: ^5.59.2
+  svelte-check: ^4.7.9
+  vite: ^8.4.0
+  "@astrojs/check": ^0.9.12
+  "@astrojs/netlify": ^8.2.14
+  "@astrojs/node": ^11.1.15
+  "@astrojs/react": ^7.1.9
+  "@mayarin/sdk": 0.1.0-next.6
+  "@mobily/ts-belt": ^3.13.1
+  "@netlify/blobs": ^11.1.12
+  "@tailwindcss/vite": ^4.3.5
+  "@types/node": ^26.6.11
+  "@types/qrcode": ^1.5.6
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0
+  astro: ^7.4.14
+  qrcode: ^1.5.4
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tailwindcss: ^4.3.5
+  ts-pattern: ^5.9.2
+  typescript: ^6.0.3
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - "@moonrepo/cli"

@@ -1,0 +1,9 @@
+$schema: "../../.moon/cache/schemas/project.json"
+
+layer: "application"
+language: "typescript"
+tags: ["sveltekit"]
+
+project:
+  title: "BABYMOY"
+  description: "Baby and kids clothing marketplace (SvelteKit), priced in SGD."

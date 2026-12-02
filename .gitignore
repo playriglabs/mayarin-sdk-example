@@ -1,5 +1,15 @@
 node_modules
 dist
 .astro
+.netlify
 .env
-data/orders.json
+.env.*
+!.env.example
+# Local JSON order store
+.data
+# moon
+.moon/cache
+.moon/docker
+# SvelteKit
+.svelte-kit
+build
