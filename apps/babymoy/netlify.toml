@@ -1,0 +1,10 @@
+# BABYMOY site: base directory apps/babymoy. Each app has its own netlify.toml and its own site.
+# Site env vars: BABYMOY_MAYARIN_SECRET_KEY, BABYMOY_MAYARIN_API_URL, BABYMOY_MAYARIN_MERCHANT_*, ...
+# (see .env.example). NETLIFY=true switches vite.config.ts to @sveltejs/adapter-netlify; orders go to
+# Netlify Blobs (BABYMOY_ORDER_STORE=auto) and the site's URL stands in for BABYMOY_SITE_URL.
+[build]
+  command = "pnpm --dir ../.. moon run babymoy:build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "24.19.0"

@@ -1,9 +1,8 @@
-# Netlify deploys apps/gaming. Other apps get their own site with a different base.
+# GamingFun site: base directory apps/gaming. Each app has its own netlify.toml and its own site.
 # Site env vars (Netlify UI): GAMING_MAYARIN_SECRET_KEY, GAMING_MAYARIN_MERCHANT_ID,
 # GAMING_MAYARIN_WEBHOOK_SECRET, GAMING_MAYARIN_API_URL, ... (see apps/gaming/.env.example).
 # Orders are stored in Netlify Blobs automatically (GAMING_ORDER_STORE=auto).
 [build]
-  base = "apps/gaming"
   command = "pnpm --dir ../.. moon run gaming:build"
   publish = "dist"
 

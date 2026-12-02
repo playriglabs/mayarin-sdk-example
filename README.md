@@ -52,10 +52,10 @@ Every app has its own `.env` in its folder, with its own prefix (`GAMING_`, `BAB
 
 ## Deploy to Netlify
 
-`netlify.toml` builds `apps/gaming` (`base = "apps/gaming"`, command `pnpm --dir ../.. moon run gaming:build`). Netlify sets `NETLIFY=true`, so the preset switches to `@astrojs/netlify`; orders go to Netlify Blobs, no database needed.
+One Netlify site per app, each with its own `netlify.toml` in the app folder (`apps/gaming/netlify.toml`, `apps/babymoy/netlify.toml`), running `pnpm --dir ../.. moon run <app>:build`. Netlify sets `NETLIFY=true`, so each app switches to its Netlify adapter (`@astrojs/netlify`, `@sveltejs/adapter-netlify`); orders go to Netlify Blobs, no database needed.
 
-1. New site from this repo; Netlify picks up `netlify.toml`.
-2. Add the `GAMING_*` variables in Site settings → Environment variables.
+1. New site from this repo with **Base directory** `apps/gaming` or `apps/babymoy`; Netlify picks up that folder's `netlify.toml`.
+2. Add that app's variables (`GAMING_*` or `BABYMOY_*`) in Site settings → Environment variables.
 3. Point the Mayarin webhook at `https://<site>/api/webhooks/mayarin`.
 
 ## How payment works
