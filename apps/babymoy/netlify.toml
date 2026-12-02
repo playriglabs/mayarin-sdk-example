@@ -3,7 +3,8 @@
 # (see .env.example). NETLIFY=true switches vite.config.ts to @sveltejs/adapter-netlify; orders go to
 # Netlify Blobs (BABYMOY_ORDER_STORE=auto) and the site's URL stands in for BABYMOY_SITE_URL.
 [build]
-  command = "pnpm --dir ../.. moon run babymoy:build"
+  # moon is skipped in CI: it would download its own node/pnpm toolchain on the build image.
+  command = "pnpm --filter @app/babymoy build"
   publish = "build"
 
 [build.environment]
